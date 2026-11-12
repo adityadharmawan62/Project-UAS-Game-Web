@@ -4,18 +4,18 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement")]
-    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float moveSpeed;
 
     [Header("Rotate")]
     [SerializeField] private bool rotateToDirection = true;
     [Tooltip("Arah hadap sprite asli: Kanan = 0, Atas = 90, Kiri = 180, Bawah = 270")]
-    [SerializeField] private float spriteFacingAngle = 90f;
+    [SerializeField] private float spriteFacingAngle;
 
     [Header("Bounds Area 2D")]
-    [SerializeField] private bool useBounds = true;
-    [SerializeField] private Vector2 areaSize = new Vector2(16f, 9f);
+    [SerializeField] private bool useBounds;
+    [SerializeField] private Vector2 areaSize;
     [Tooltip("Jarak tambahan dari tepi area (biasanya setengah ukuran sprite)")]
-    [SerializeField] private Vector2 padding = new Vector2(0.5f, 0.5f);
+    [SerializeField] private Vector2 padding;
 
     private Vector2 areaCenter = Vector2.zero;
     private Vector2 moveDir;
@@ -52,11 +52,24 @@ public class PlayerMovement : MonoBehaviour
         Vector2 v = value.Get<Vector2>();
         moveDir = v;
 
-        // Perbarui arah hadap hanya saat ada input, jadi saat berhenti player tetap menghadap arah terakhir
-        if (v.sqrMagnitude > 0.01f)
-        {
-            targetAngle = Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg - spriteFacingAngle;
-        }
+        UpdateFacing(v);
+    }
+
+    // Arah hadap hanya 4 arah. Saat input diagonal pas, arah hadap sebelumnya dipertahankan
+    private void UpdateFacing(Vector2 input)
+    {
+        if (input.sqrMagnitude <= 0.01f) return;
+
+        float absX = Mathf.Abs(input.x);
+        float absY = Mathf.Abs(input.y);
+
+        if (Mathf.Approximately(absX, absY)) return;
+
+        Vector2 facing = absX > absY
+            ? new Vector2(Mathf.Sign(input.x), 0f)
+            : new Vector2(0f, Mathf.Sign(input.y));
+
+        targetAngle = Mathf.Atan2(facing.y, facing.x) * Mathf.Rad2Deg - spriteFacingAngle;
     }
 
     private Vector2 ClampToBounds(Vector2 pos)
