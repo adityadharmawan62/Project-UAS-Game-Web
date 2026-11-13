@@ -50,12 +50,34 @@ public class PlayerMovement : MonoBehaviour
     public void OnMove(InputValue value)
     {
         Vector2 v = value.Get<Vector2>();
-        moveDir = v;
 
+        // Mencegah pergerakan diagonal
+        if (Mathf.Abs(v.x) > Mathf.Abs(v.y))
+        {
+            v.y = 0f; 
+        }
+        else if (Mathf.Abs(v.y) > Mathf.Abs(v.x))
+        {
+            v.x = 0f; 
+        }
+        else if (v.sqrMagnitude > 0.01f)
+        {
+            // Jika ditekan bersamaan menggunakan keyboard (nilai X dan Y sama persis)
+            // Prioritaskan pergerakan secara horizontal (atau ubah v.y ke v.x jika ingin prioritas vertikal)
+            v.y = 0f; 
+        }
+
+        // Normalisasi vektor untuk menjaga kecepatan tetap konsisten
+        if (v.sqrMagnitude > 0f)
+        {
+            v = v.normalized;
+        }
+
+        moveDir = v;
         UpdateFacing(v);
     }
 
-    // Arah hadap hanya 4 arah. Saat input diagonal pas, arah hadap sebelumnya dipertahankan
+    // Arah hadap hanya 4 arah
     private void UpdateFacing(Vector2 input)
     {
         if (input.sqrMagnitude <= 0.01f) return;
