@@ -12,9 +12,14 @@ public class Projectile : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
+    private void Update()
+    {
+        Destroy(gameObject, 3f);
+
+    }
+
     private void FixedUpdate()
     {
         rb.linearVelocity = transform.right * moveSpeed;
-        Destroy(gameObject, 3f);
     }
 }
