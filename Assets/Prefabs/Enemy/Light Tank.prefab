@@ -213,7 +213,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eaeb52fc52481bd42b803f8ac9d1e69c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  data: {fileID: 11400000, guid: e408e36c638288f469d481cf399d5f6d, type: 2}
+  data: {fileID: 11400000, guid: af723e7101b083b40aa9a155e9265471, type: 2}
 --- !u!114 &4717762580506679470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226,6 +226,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9896229b07d2a1e458b30a7eb23df627, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
+  enemyType: 0
   targetFocus: 0
   attackDistance: 1
   alignmentThreshold: 0.5
@@ -240,6 +241,7 @@ MonoBehaviour:
   useBounds: 1
   areaSize: {x: 10, y: 10}
   padding: {x: 0.5, y: 0.5}
+  waypointTolerance: 0.1
 --- !u!114 &3091085179981879794
 MonoBehaviour:
   m_ObjectHideFlags: 0
