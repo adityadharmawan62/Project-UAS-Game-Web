@@ -6,6 +6,14 @@ public class PlayerMovement : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float moveSpeed;
 
+    [Header("Collision Detection (Wall/Block)")]
+    [Tooltip("Layer khusus untuk objek dinding/block")]
+    [SerializeField] private LayerMask obstacleLayer;
+    [Tooltip("Ukuran kotak tabrakan (sesuaikan dengan ukuran sprite/badan player)")]
+    [SerializeField] private Vector2 hitboxSize = new Vector2(0.8f, 0.8f);
+    [Tooltip("Jarak batas toleransi berhenti di depan dinding agar tidak nempel/nyangkut")]
+    [SerializeField] private float skinWidth = 0.05f;
+
     [Header("Rotate")]
     [SerializeField] private bool rotateToDirection = true;
     [Tooltip("Arah hadap sprite asli: Kanan = 0, Atas = 90, Kiri = 180, Bawah = 270")]
@@ -19,65 +27,62 @@ public class PlayerMovement : MonoBehaviour
 
     private Vector2 areaCenter = Vector2.zero;
     private Vector2 moveDir;
-    private Rigidbody2D rb;
     private float targetAngle;
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
-        targetAngle = rb.rotation;
-
-        // Pastikan posisi awal berada di dalam area
-        if (useBounds) rb.position = ClampToBounds(rb.position);
+        targetAngle = transform.eulerAngles.z;
+        if (useBounds) transform.position = ClampToBounds(transform.position);
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
-        Vector2 velocity = moveDir * moveSpeed;
+        Vector2 displacement = moveDir * moveSpeed * Time.deltaTime;
+        float moveDistance = displacement.magnitude;
+
+        // Cek tabrakan sebelum bergerak (menggunakan BoxCast)
+        if (moveDistance > 0f)
+        {
+            RaycastHit2D hit = Physics2D.BoxCast(transform.position, hitboxSize, 0f, moveDir, moveDistance + skinWidth, obstacleLayer);
+            
+            if (hit.collider != null)
+            {
+                // Jika terdeteksi tembok, kurangi jarak gerak agar berhenti tepat di depan tembok
+                moveDistance = Mathf.Max(0f, hit.distance - skinWidth);
+                displacement = moveDir * moveDistance;
+            }
+        }
 
         if (useBounds)
         {
-            // Hitung posisi berikutnya, batasi ke area, lalu turunkan kembali jadi velocity
-            Vector2 next = ClampToBounds(rb.position + velocity * Time.fixedDeltaTime);
-            velocity = (next - rb.position) / Time.fixedDeltaTime;
+            Vector2 nextPos = ClampToBounds((Vector2)transform.position + displacement);
+            transform.position = nextPos;
+        }
+        else
+        {
+            transform.Translate(displacement, Space.World);
         }
 
-        rb.linearVelocity = velocity;
-
-        if (rotateToDirection) rb.MoveRotation(targetAngle);
+        if (rotateToDirection)
+        {
+            transform.rotation = Quaternion.Euler(0, 0, targetAngle);
+        }
     }
 
     public void OnMove(InputValue value)
     {
         Vector2 v = value.Get<Vector2>();
 
-        // Mencegah pergerakan diagonal
-        if (Mathf.Abs(v.x) > Mathf.Abs(v.y))
-        {
-            v.y = 0f; 
-        }
-        else if (Mathf.Abs(v.y) > Mathf.Abs(v.x))
-        {
-            v.x = 0f; 
-        }
-        else if (v.sqrMagnitude > 0.01f)
-        {
-            // Jika ditekan bersamaan menggunakan keyboard (nilai X dan Y sama persis)
-            // Prioritaskan pergerakan secara horizontal (atau ubah v.y ke v.x jika ingin prioritas vertikal)
-            v.y = 0f; 
-        }
+        if (Mathf.Abs(v.x) > Mathf.Abs(v.y)) v.y = 0f;
+        else if (Mathf.Abs(v.y) > Mathf.Abs(v.x)) v.x = 0f;
+        else if (v.sqrMagnitude > 0.01f) v.y = 0f;
 
-        // Normalisasi vektor untuk menjaga kecepatan tetap konsisten
-        if (v.sqrMagnitude > 0f)
-        {
-            v = v.normalized;
-        }
+        if (v.sqrMagnitude > 0f) v = v.normalized;
 
         moveDir = v;
         UpdateFacing(v);
     }
 
-    // Arah hadap hanya 4 arah
     private void UpdateFacing(Vector2 input)
     {
         if (input.sqrMagnitude <= 0.01f) return;
@@ -97,17 +102,21 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 ClampToBounds(Vector2 pos)
     {
         Vector2 half = areaSize * 0.5f - padding;
-
         pos.x = Mathf.Clamp(pos.x, areaCenter.x - half.x, areaCenter.x + half.x);
         pos.y = Mathf.Clamp(pos.y, areaCenter.y - half.y, areaCenter.y + half.y);
         return pos;
     }
 
-    // Menampilkan kotak area di Scene view
     private void OnDrawGizmosSelected()
     {
-        if (!useBounds) return;
-        Gizmos.color = Color.green;
-        Gizmos.DrawWireCube(areaCenter, areaSize);
+        if (useBounds)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireCube(areaCenter, areaSize);
+        }
+
+        // Tampilkan Hitbox di editor untuk mempermudah pengaturan ukuran
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireCube(transform.position, hitboxSize);
     }
 }
