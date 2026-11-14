@@ -3,12 +3,17 @@ using System.Collections.Generic;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [SerializeField] private int healthCount;
     private EnemyData enemyData;
+    private int healthCount;
 
     private void Awake()
     {
         enemyData = GetComponent<EnemyData>();
+    }
+
+    private void Start()
+    {
+        healthCount = enemyData.data.health;
     }
 
     // Fungsi publik yang bisa dipanggil oleh script lain (misalnya script Musuh/Peluru)

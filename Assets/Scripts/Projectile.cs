@@ -2,12 +2,11 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    // [Header("Only Enemy Projectile")]
-    // public EnemyData enemyData;
-
     [Header("Stats")]
     [SerializeField] private float moveSpeed;
     [SerializeField] private int damage;
+
+    [SerializeField] private ProjectileType type;
 
     private Rigidbody2D rb;
 
@@ -41,7 +40,37 @@ public class Projectile : MonoBehaviour
             }
             else if (block.blockType == BlockType.Bronze)
             {
-                Destroy(other.gameObject);
+                switch (type)
+                {
+                    case ProjectileType.MediumTank:
+                        block.mediumTankShotsCountForBronzeBlock--;
+
+                        if (block.mediumTankShotsCountForBronzeBlock <= 0)
+                            Destroy(other.gameObject);
+                        break;
+
+                    case ProjectileType.LightTank:
+                        block.lightTankShotsCountForBronzeBlock--;
+
+                        if (block.lightTankShotsCountForBronzeBlock <= 0)
+                            Destroy(other.gameObject);
+                        break;
+
+                    case ProjectileType.DestroyerTank:
+                        block.destroyerTankShotsCountForBronzeBlock--;
+
+                        if (block.destroyerTankShotsCountForBronzeBlock <= 0)
+                            Destroy(other.gameObject);
+                        break;
+
+                    case ProjectileType.Boss:
+                        block.bossShotsCountForBronzeBlock--;
+
+                        if (block.bossShotsCountForBronzeBlock <= 0)
+                            Destroy(other.gameObject);
+                        break;
+                }
+
             }
         }
         else if (other.tag == "Player")
@@ -59,3 +88,11 @@ public class Projectile : MonoBehaviour
     }
 }
 
+public enum ProjectileType
+{
+    Player,
+    MediumTank,
+    LightTank,
+    DestroyerTank,
+    Boss
+}

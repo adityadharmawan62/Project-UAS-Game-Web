@@ -152,3 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Block
   blockType: 1
+  mediumTankShotsCountForBronzeBlock: 4
+  destroyerTankShotsCountForBronzeBlock: 2
+  lightTankShotsCountForBronzeBlock: 6
+  bossShotsCountForBronzeBlock: 2
