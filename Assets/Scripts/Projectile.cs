@@ -4,7 +4,6 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
     [SerializeField] private float moveSpeed;
-    [SerializeField] private float lifeTime;
 
     private Rigidbody2D rb;
 
@@ -15,7 +14,7 @@ public class Projectile : MonoBehaviour
 
     private void Update()
     {
-        Destroy(gameObject, lifeTime);
+        Destroy(gameObject, 3f);
 
     }
 

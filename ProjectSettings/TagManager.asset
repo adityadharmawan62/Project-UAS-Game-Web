@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - VIP
+  - Projectile
   layers:
   - Default
   - TransparentFX
