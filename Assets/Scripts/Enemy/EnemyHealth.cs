@@ -1,0 +1,36 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+public class EnemyHealth : MonoBehaviour
+{
+    [SerializeField] private int healthCount;
+    private EnemyData enemyData;
+
+    private void Awake()
+    {
+        enemyData = GetComponent<EnemyData>();
+    }
+
+    // Fungsi publik yang bisa dipanggil oleh script lain (misalnya script Musuh/Peluru)
+    public void TakeDamage(int damage)
+    {
+        // Pastikan health masih ada sebelum dikurangi
+        if (healthCount > 0)
+        {
+            healthCount--;
+
+            // Cek apakah pemain mati
+            if (healthCount <= 0)
+            {
+                Die();
+            }
+        }
+    }
+
+    private void Die()
+    {
+        Destroy(gameObject);
+        Debug.Log("Enemy mati! Tambahkan logika Game Over di sini.");
+        // Panggil event mati atau Game Manager di sini
+    }
+}

@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 5833559119268192375}
   - component: {fileID: -2814007572242358420}
   m_Layer: 0
-  m_Name: Projectile
-  m_TagString: Untagged
+  m_Name: PlayerProjectile
+  m_TagString: Projectile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -179,5 +179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b049591f922c5a4083e8a46b8b93029, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
-  moveSpeed: 10
-  lifeTime: 2
+  enemyData: {fileID: 0}
+  moveSpeed: 7
+  damage: 1

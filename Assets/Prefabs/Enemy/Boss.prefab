@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 924518605235395481}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.69, y: 0, z: 0}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -45,9 +45,10 @@ GameObject:
   - component: {fileID: -1287962816385834170}
   - component: {fileID: 4717762580506679470}
   - component: {fileID: 3091085179981879794}
+  - component: {fileID: -251195701895827666}
   m_Layer: 0
   m_Name: Boss
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -229,4 +230,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShoot
   firePoint: {fileID: 7693822536065266358}
-  projectile: {fileID: 2878160171661663887, guid: fdd43e8b9cf77944286e8a51e22bddca, type: 3}
+  projectile: {fileID: 2878160171661663887, guid: d2042e3ca7dc76d4091816bb47b42b4b, type: 3}
+--- !u!114 &-251195701895827666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8529175710346686044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6da621d85e76f84195544123d402d6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  healthCount: 1

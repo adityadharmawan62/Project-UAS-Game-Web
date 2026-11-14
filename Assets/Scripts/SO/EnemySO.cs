@@ -7,9 +7,9 @@ public class EnemySO : ScriptableObject
     public string enemyName;
     public float moveSpeed;
     public float shootCooldown;
-    public int health;
     public int getScored;
-    public int numberShotsForBronzeBlock;
+    // public int health;
+    // public int numberShotsForBronzeBlock;
 
     void OnValidate()
     {

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6990974986672214844}
   - component: {fileID: 5293843217426976143}
   - component: {fileID: 8209970412193969509}
+  - component: {fileID: -8189973750167297884}
   m_Layer: 6
   m_Name: Bronze Block
   m_TagString: Untagged
@@ -138,3 +139,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9, y: 0.9}
   m_EdgeRadius: 0
+--- !u!114 &-8189973750167297884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2091866798385049533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e256fb1ac20be24e9c585d26109a805, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Block
+  blockType: 1
