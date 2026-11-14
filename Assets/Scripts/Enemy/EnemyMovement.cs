@@ -5,7 +5,6 @@ public class EnemyMovement : MonoBehaviour
 {
     [Header("AI Behaviour & Target")]
     [SerializeField] private TargetFocus targetFocus;
-    [SerializeField] private float moveSpeed;
     
     [Header("Grid Attack System")]
     [Tooltip("Jarak maksimal tembakan")]
@@ -34,6 +33,7 @@ public class EnemyMovement : MonoBehaviour
     private Vector2 moveDir;
     private Rigidbody2D rb;
     private EnemyShoot enemyShoot;
+    private EnemyData enemyData;
     private Transform target;
     private float targetAngle;
     
@@ -48,6 +48,7 @@ public class EnemyMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         enemyShoot = GetComponent<EnemyShoot>();
+        enemyData = GetComponent<EnemyData>();
         targetAngle = rb.rotation;
 
         if (useBounds) rb.position = ClampToBounds(rb.position);
@@ -228,7 +229,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void ApplyMovement()
     {
-        Vector2 velocity = moveDir * moveSpeed;
+        Vector2 velocity = moveDir * enemyData.data.moveSpeed;
 
         if (useBounds)
         {

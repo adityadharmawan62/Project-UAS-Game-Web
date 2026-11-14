@@ -2,16 +2,21 @@ using UnityEngine;
 
 public class EnemyShoot : MonoBehaviour
 {
+    [Header("Shoot System")]
     [SerializeField] private Transform firePoint;
     [SerializeField] private GameObject projectile;
-    
-    [SerializeField] private float shootCooldown;
 
     private float shootTimer;
+    private EnemyData enemyData;
+
+    void Awake()
+    {
+        enemyData = GetComponent<EnemyData>();
+    }
 
     void Start()
     {
-        shootTimer = shootCooldown;
+        shootTimer = enemyData.data.shootCooldown;
     }
 
     void Update()
@@ -29,7 +34,7 @@ public class EnemyShoot : MonoBehaviour
         if (shootTimer <= 0f)
         {
             Instantiate(projectile, firePoint.position, firePoint.rotation);
-            shootTimer = shootCooldown; // Reset timer
+            shootTimer = enemyData.data.shootCooldown; // Reset timer
         }
     }
 }
