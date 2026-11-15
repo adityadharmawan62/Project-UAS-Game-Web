@@ -91,7 +91,9 @@ public class PlayerHealth : MonoBehaviour
     {
         Destroy(gameObject);
         Debug.Log("Player mati! Tambahkan logika Game Over di sini.");
+        
         // Panggil event mati atau Game Manager di sini
+        GameSystem.Instance.EndGame(false);
     }
 
     // Tambahkan fungsi ini

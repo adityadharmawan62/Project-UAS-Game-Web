@@ -39,8 +39,8 @@ public class EnemyHealth : MonoBehaviour
         Destroy(gameObject);
         Debug.Log("Enemy mati! Tambahkan logika Game Over di sini.");
 
-        // Panggil event mati atau Game Manager di sini
-        spawnPowerUp.InstantiatePowerUp();
+        GameSystem.Instance.UpdateScore(enemyData.data.getScored);
 
+        spawnPowerUp.InstantiatePowerUp();
     }
 }

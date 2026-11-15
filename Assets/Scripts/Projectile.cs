@@ -98,6 +98,17 @@ public class Projectile : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        else if (other.tag == "VIP")
+        {
+            Destroy(gameObject);
+            
+            if (type != ProjectileType.Player)
+            {
+                Destroy(other.gameObject);
+
+                GameSystem.Instance.EndGame(false);
+            }
+        }
     }
 }
 
