@@ -1,5 +1,7 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class GameSystem : MonoBehaviour
 {
@@ -24,13 +26,43 @@ public class GameSystem : MonoBehaviour
     {
         totalScore = 0;
 
-        if (scoreHUDText != null)
+        if (scoreTexts != null && scoreHUDText != null)
+        {
+            foreach (var scoreText in scoreTexts)
+            {
+                scoreText.text = "score level " + totalScore;
+            }
+
             scoreHUDText.text = "score : " + totalScore;
+        }
+
     }
 
     private void Update()
     {
         CheckWinGame();
+    }
+
+    public void CheckPauseGame(bool isPaused)
+    {
+        if (isPaused)
+            Time.timeScale = 0f;
+        else
+            Time.timeScale = 1f;
+    }
+
+    public void RestartGame()
+    {
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+
+        SceneManager.LoadSceneAsync(currentSceneIndex);
+        Time.timeScale = 1f;
+    }
+
+    public void MainMenu()
+    {
+        SceneManager.LoadSceneAsync(0);
+        Time.timeScale = 1f;
     }
 
     private void CheckWinGame()
@@ -39,6 +71,14 @@ public class GameSystem : MonoBehaviour
         {
             EndGame(true);
         }
+    }
+
+    public void NextLevel()
+    {
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+
+        SceneManager.LoadSceneAsync(currentSceneIndex + 1);
+        Time.timeScale = 1f;
     }
 
     public void UpdateScore(int addScore)
