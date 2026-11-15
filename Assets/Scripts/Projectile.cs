@@ -28,10 +28,10 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Destroy(gameObject);
-
         if (other.gameObject.layer == LayerMask.NameToLayer("Block"))
         {
+            Destroy(gameObject);
+
             Block block = other.GetComponent<Block>();
 
             if (block.blockType == BlockType.Brick)
@@ -70,20 +70,33 @@ public class Projectile : MonoBehaviour
                             Destroy(other.gameObject);
                         break;
                 }
-
             }
         }
         else if (other.tag == "Player")
         {
-            PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+            if (type != ProjectileType.Player)
+            {
+                Destroy(gameObject);
 
-            playerHealth.TakeDamage(damage);
+                PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+
+                playerHealth.TakeDamage(damage);
+            }
         }
         else if (other.tag == "Enemy")
         {
-            EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
+            if (type == ProjectileType.Player)
+            {
+                Destroy(gameObject);
 
-            enemyHealth.TakeDamage(damage);
+                EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
+
+                enemyHealth.TakeDamage(damage);
+            }
+        }
+        else if (other.tag == "Shield")
+        {
+            Destroy(gameObject);
         }
     }
 }

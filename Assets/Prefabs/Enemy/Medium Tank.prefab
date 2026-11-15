@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 4717762580506679470}
   - component: {fileID: 3091085179981879794}
   - component: {fileID: -6022436455303842396}
+  - component: {fileID: -8651536017285157467}
   m_Layer: 0
   m_Name: Medium Tank
   m_TagString: Enemy
@@ -243,4 +244,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6da621d85e76f84195544123d402d6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  healthCount: 1
+--- !u!114 &-8651536017285157467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8529175710346686044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cc5922fbe49962408f5edbd03e5f6ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPowerUp
+  powerUps: []

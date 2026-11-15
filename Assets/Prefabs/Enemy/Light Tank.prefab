@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 924518605235395481}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalPosition: {x: 0.5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 4717762580506679470}
   - component: {fileID: 3091085179981879794}
   - component: {fileID: 651288201671242260}
+  - component: {fileID: -246510974762056305}
   m_Layer: 0
   m_Name: Light Tank
   m_TagString: Enemy
@@ -243,4 +244,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6da621d85e76f84195544123d402d6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  healthCount: 1
+--- !u!114 &-246510974762056305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8529175710346686044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cc5922fbe49962408f5edbd03e5f6ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPowerUp
+  powerUps: []
