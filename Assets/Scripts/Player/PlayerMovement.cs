@@ -44,7 +44,7 @@ public class PlayerMovement : MonoBehaviour
         if (moveDistance > 0f)
         {
             RaycastHit2D hit = Physics2D.BoxCast(transform.position, hitboxSize, 0f, moveDir, moveDistance + skinWidth, obstacleLayer);
-            
+
             if (hit.collider != null)
             {
                 // Jika terdeteksi tembok, kurangi jarak gerak agar berhenti tepat di depan tembok
@@ -79,6 +79,17 @@ public class PlayerMovement : MonoBehaviour
 
         if (v.sqrMagnitude > 0f) v = v.normalized;
 
+        SetMoveInput(v);
+    }
+
+    public void MoveUp() => SetMoveInput(Vector2.up);
+    public void MoveDown() => SetMoveInput(Vector2.down);
+    public void MoveLeft() => SetMoveInput(Vector2.left);
+    public void MoveRight() => SetMoveInput(Vector2.right);
+    public void StopMove() => SetMoveInput(Vector2.zero);
+
+    private void SetMoveInput(Vector2 v)
+    {
         moveDir = v;
         UpdateFacing(v);
     }
