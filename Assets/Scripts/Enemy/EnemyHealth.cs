@@ -41,6 +41,7 @@ public class EnemyHealth : MonoBehaviour
 
         GameSystem.Instance.UpdateScore(enemyData.data.getScored);
 
-        spawnPowerUp.InstantiatePowerUp();
+        if (spawnPowerUp != null)
+            spawnPowerUp.InstantiatePowerUp();
     }
 }

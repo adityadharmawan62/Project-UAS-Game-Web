@@ -28,6 +28,8 @@ public class GameSystem : MonoBehaviour
 
     private void Start()
     {
+        Time.timeScale = 1f;
+
         totalScore = 0;
 
         if (scoreTexts != null && scoreHUDText != null)
@@ -83,15 +85,12 @@ public class GameSystem : MonoBehaviour
     public void RestartGame()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-
         SceneManager.LoadSceneAsync(currentSceneIndex);
-        Time.timeScale = 1f;
     }
 
     public void MainMenu()
     {
         SceneManager.LoadSceneAsync(0);
-        Time.timeScale = 1f;
     }
 
     private void CheckWinGame()
@@ -108,9 +107,7 @@ public class GameSystem : MonoBehaviour
     public void NextLevel()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-
         SceneManager.LoadSceneAsync(currentSceneIndex + 1);
-        Time.timeScale = 1f;
     }
 
     public void ExitGame()

@@ -37,6 +37,11 @@ public class Projectile : MonoBehaviour
             if (block.blockType == BlockType.Brick)
             {
                 Destroy(other.gameObject);
+
+                SpawnPowerUp spawnPowerUp = other.GetComponent<SpawnPowerUp>();
+
+                if (spawnPowerUp != null)
+                    spawnPowerUp.InstantiatePowerUp();
             }
             else if (block.blockType == BlockType.Bronze)
             {
@@ -96,12 +101,13 @@ public class Projectile : MonoBehaviour
         }
         else if (other.tag == "Shield")
         {
-            Destroy(gameObject);
+            if (type != ProjectileType.Player)
+                Destroy(gameObject);
         }
         else if (other.tag == "VIP")
         {
             Destroy(gameObject);
-            
+
             if (type != ProjectileType.Player)
             {
                 Destroy(other.gameObject);
