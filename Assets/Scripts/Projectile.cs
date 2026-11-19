@@ -23,7 +23,7 @@ public class Projectile : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = transform.right * moveSpeed;
+        rb.linearVelocity = transform.up * moveSpeed;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
