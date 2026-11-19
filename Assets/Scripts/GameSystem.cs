@@ -8,7 +8,8 @@ public class GameSystem : MonoBehaviour
     public static GameSystem Instance;
 
     [Header("MainMenu UI")]
-    [SerializeField] private Slider bgmSound, sfxSound;
+    [SerializeField] private Slider bgmSlider;
+    [SerializeField] private Slider sfxSlider;
 
     [Header("Gameplay UI")]
     [SerializeField] private TMP_Text scoreHUDText; // Score yang ada di bagian atas pas game dimulai
@@ -39,11 +40,31 @@ public class GameSystem : MonoBehaviour
             scoreHUDText.text = "score : " + totalScore;
         }
 
+        SetupAudioSliders();
+
     }
 
     private void Update()
     {
         CheckWinGame();
+    }
+
+    private void SetupAudioSliders()
+    {
+        if (AudioManager.instance == null) 
+            return;
+
+        if (bgmSlider != null)
+        {
+            bgmSlider.value = AudioManager.instance.GetBGMVolume();
+            bgmSlider.onValueChanged.AddListener(AudioManager.instance.SetBGMVolume);
+        }
+
+        if (sfxSlider != null)
+        {
+            sfxSlider.value = AudioManager.instance.GetSFXVolume();
+            sfxSlider.onValueChanged.AddListener(AudioManager.instance.SetSFXVolume);
+        }
     }
 
     public void CheckPauseGame(bool isPaused)

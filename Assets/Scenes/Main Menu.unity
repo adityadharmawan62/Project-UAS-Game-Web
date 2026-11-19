@@ -1512,8 +1512,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45d5d75da91fd68468cae796f28c661a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSystem
-  bgmSound: {fileID: 0}
-  sfxSound: {fileID: 0}
+  bgmSlider: {fileID: 233803853}
+  sfxSlider: {fileID: 1212176761}
   scoreHUDText: {fileID: 0}
   scoreTexts: []
   winPanel: {fileID: 0}
@@ -3278,7 +3278,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2065007731}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05a8f7b8755144e4aa3b39f6de8afacc, type: 3}
+  m_Script: {fileID: 11500000, guid: 12454c3ad7fb8f74aaaafae61560d8eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   bgmAudios:
