@@ -7,7 +7,10 @@ public class GameSystem : MonoBehaviour
 {
     public static GameSystem Instance;
 
-    [Header("UI References")]
+    [Header("MainMenu UI")]
+    [SerializeField] private Slider bgmSound, sfxSound;
+
+    [Header("Gameplay UI")]
     [SerializeField] private TMP_Text scoreHUDText; // Score yang ada di bagian atas pas game dimulai
     [SerializeField] private TMP_Text[] scoreTexts; // Score yang ada di panel win lose
     [SerializeField] private GameObject winPanel, losePanel;
@@ -51,6 +54,11 @@ public class GameSystem : MonoBehaviour
             Time.timeScale = 1f;
     }
 
+    public void StartGame()
+    {
+        SceneManager.LoadSceneAsync(1);
+    }
+
     public void RestartGame()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
@@ -67,9 +75,12 @@ public class GameSystem : MonoBehaviour
 
     private void CheckWinGame()
     {
-        if (enemies.childCount == 0)
+        if (enemies != null)
         {
-            EndGame(true);
+            if (enemies.childCount == 0)
+            {
+                EndGame(true);
+            }
         }
     }
 
@@ -79,6 +90,12 @@ public class GameSystem : MonoBehaviour
 
         SceneManager.LoadSceneAsync(currentSceneIndex + 1);
         Time.timeScale = 1f;
+    }
+
+    public void ExitGame()
+    {
+        Debug.Log("Exit game");
+        Application.Quit();
     }
 
     public void UpdateScore(int addScore)
