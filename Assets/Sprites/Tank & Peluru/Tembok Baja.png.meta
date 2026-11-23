@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 47111a419bad869458ad72b1bbc6c385
+guid: 58ce6c03bc26c084796498c1b1d9b3ac
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3755287878398722724
-    second: Tembok Bata_0
+      213: 921917204313528112
+    second: Tembok Baja_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Tembok Bata_0
+      name: Tembok Baja_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 265
-        height: 261
+        width: 259
+        height: 262
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4a24945dd667d1430800000000000000
-      internalID: 3755287878398722724
+      spriteID: 037dd6310de4bcc00800000000000000
+      internalID: 921917204313528112
       vertices: []
       indices: 
       edges: []
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Tembok Bata_0: 3755287878398722724
+      Tembok Baja_0: 921917204313528112
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

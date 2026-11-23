@@ -24,13 +24,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 924518605235395481}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: -0, z: 0.7071068, w: -0.7071068}
+  m_LocalPosition: {x: 2.7, y: 0.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2932470098435177937}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 270}
 --- !u!1 &8529175710346686044
 GameObject:
   m_ObjectHideFlags: 0
@@ -46,7 +46,6 @@ GameObject:
   - component: {fileID: 4717762580506679470}
   - component: {fileID: 3091085179981879794}
   - component: {fileID: -251195701895827666}
-  - component: {fileID: -5375181561098607221}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Enemy
@@ -64,7 +63,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.4678, y: 0.4678, z: 0.4678}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7693822536065266358}
@@ -117,9 +116,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 2937144848103690196, guid: 7f2021936d4bd20489790652db6fcecc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -163,17 +162,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.28171802, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 4.5, y: 4.93}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 3.1642938, y: 4.2815943}
   m_EdgeRadius: 0
 --- !u!114 &-1287962816385834170
 MonoBehaviour:
@@ -210,12 +209,11 @@ MonoBehaviour:
     m_Bits: 64
   obstacleCheckDistance: 1
   evadeDuration: 1
-  hitboxSize: {x: 0.8, y: 0.8}
   skinWidth: 0.01
   rotateToDirection: 1
   spriteFacingAngle: 90
   useBounds: 1
-  areaSize: {x: 10, y: 10}
+  areaSize: {x: 13, y: 11}
   padding: {x: 0, y: 0}
   waypointTolerance: 0.1
 --- !u!114 &3091085179981879794
@@ -244,16 +242,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6da621d85e76f84195544123d402d6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
---- !u!114 &-5375181561098607221
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8529175710346686044}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cc5922fbe49962408f5edbd03e5f6ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnPowerUp
-  powerUps: []
