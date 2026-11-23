@@ -9,8 +9,6 @@ public class PlayerMovement : MonoBehaviour
     [Header("Collision Detection (Wall/Block)")]
     [Tooltip("Layer khusus untuk objek dinding/block")]
     [SerializeField] private LayerMask obstacleLayer;
-    [Tooltip("Ukuran kotak tabrakan (sesuaikan dengan ukuran sprite/badan player)")]
-    [SerializeField] private Vector2 hitboxSize = new Vector2(0.8f, 0.8f);
     [Tooltip("Jarak batas toleransi berhenti di depan dinding agar tidak nempel/nyangkut")]
     [SerializeField] private float skinWidth = 0.05f;
 
@@ -28,9 +26,11 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 areaCenter = Vector2.zero;
     private Vector2 moveDir;
     private float targetAngle;
+    private BoxCollider2D boxCollider;
 
     private void Awake()
     {
+        boxCollider = GetComponent<BoxCollider2D>();
         targetAngle = transform.eulerAngles.z;
         if (useBounds) transform.position = ClampToBounds(transform.position);
     }
@@ -40,10 +40,10 @@ public class PlayerMovement : MonoBehaviour
         Vector2 displacement = moveDir * moveSpeed * Time.deltaTime;
         float moveDistance = displacement.magnitude;
 
-        // Cek tabrakan sebelum bergerak (menggunakan BoxCast)
+        // Cek tabrakan sebelum bergerak (BoxCast mengikuti BoxCollider2D)
         if (moveDistance > 0f)
         {
-            RaycastHit2D hit = Physics2D.BoxCast(transform.position, hitboxSize, 0f, moveDir, moveDistance + skinWidth, obstacleLayer);
+            RaycastHit2D hit = CastBox(moveDir, moveDistance + skinWidth);
 
             if (hit.collider != null)
             {
@@ -110,6 +110,18 @@ public class PlayerMovement : MonoBehaviour
         targetAngle = Mathf.Atan2(facing.y, facing.x) * Mathf.Rad2Deg - spriteFacingAngle;
     }
 
+    // BoxCast dengan posisi, ukuran, dan rotasi yang sama dengan BoxCollider2D saat ini
+    private RaycastHit2D CastBox(Vector2 dir, float distance)
+    {
+        Vector3 scale = transform.lossyScale;
+        Vector2 size = new Vector2(
+            boxCollider.size.x * Mathf.Abs(scale.x),
+            boxCollider.size.y * Mathf.Abs(scale.y));
+        Vector2 center = transform.TransformPoint(boxCollider.offset);
+
+        return Physics2D.BoxCast(center, size, transform.eulerAngles.z, dir, distance, obstacleLayer);
+    }
+
     private Vector2 ClampToBounds(Vector2 pos)
     {
         Vector2 half = areaSize * 0.5f - padding;
@@ -120,14 +132,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        if (useBounds)
-        {
-            Gizmos.color = Color.green;
-            Gizmos.DrawWireCube(areaCenter, areaSize);
-        }
+        if (!useBounds) return;
 
-        // Tampilkan Hitbox di editor untuk mempermudah pengaturan ukuran
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireCube(transform.position, hitboxSize);
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireCube(areaCenter, areaSize);
     }
 }

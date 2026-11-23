@@ -8,20 +8,18 @@ public class EnemyMovement : MonoBehaviour
 
     [Header("AI Behaviour & Target")]
     [SerializeField] private TargetFocus targetFocus;
-    
+
     [Header("Grid Attack System (Normal Enemy)")]
     [SerializeField] private float attackDistance;
-    [SerializeField] private float alignmentThreshold = 0.5f; 
+    [SerializeField] private float alignmentThreshold = 0.5f;
     [SerializeField] private float chaseDelay = 1f;
 
     [Header("Obstacle Handling & Collision")]
     [Tooltip("Layer untuk mendeteksi dinding/rintangan")]
-    [SerializeField] private LayerMask obstacleMask; 
+    [SerializeField] private LayerMask obstacleMask;
     [Tooltip("Jarak deteksi AI untuk menghindari dinding (Evasion)")]
     [SerializeField] private float obstacleCheckDistance;
-    [SerializeField] private float evadeDuration; 
-    [Tooltip("Ukuran kotak fisik musuh agar tidak menembus dinding")]
-    [SerializeField] private Vector2 hitboxSize = new Vector2(0.8f, 0.8f);
+    [SerializeField] private float evadeDuration;
     [Tooltip("Jarak batas toleransi berhenti di depan dinding")]
     [SerializeField] private float skinWidth = 0.05f;
 
@@ -41,10 +39,11 @@ public class EnemyMovement : MonoBehaviour
     private EnemyData enemyData;
     private Transform target;
     private float targetAngle;
-    
+    private BoxCollider2D boxCollider;
+
     private bool isEvadingObstacle = false;
     private bool isWaiting = false;
-    private bool wasAligned = false; 
+    private bool wasAligned = false;
     private bool isMovingHorizontal;
 
     private Vector2[] patrolCorners;
@@ -52,6 +51,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void Awake()
     {
+        boxCollider = GetComponent<BoxCollider2D>();
         enemyShoot = GetComponent<EnemyShoot>();
         enemyData = GetComponent<EnemyData>();
         targetAngle = transform.eulerAngles.z;
@@ -81,15 +81,15 @@ public class EnemyMovement : MonoBehaviour
     {
         Vector2 half = areaSize * 0.5f - padding;
         patrolCorners = new Vector2[4];
-        
-        patrolCorners[0] = new Vector2(areaCenter.x - half.x, areaCenter.y + half.y); 
-        patrolCorners[1] = new Vector2(areaCenter.x + half.x, areaCenter.y + half.y); 
-        patrolCorners[2] = new Vector2(areaCenter.x + half.x, areaCenter.y - half.y); 
-        patrolCorners[3] = new Vector2(areaCenter.x - half.x, areaCenter.y - half.y); 
+
+        patrolCorners[0] = new Vector2(areaCenter.x - half.x, areaCenter.y + half.y);
+        patrolCorners[1] = new Vector2(areaCenter.x + half.x, areaCenter.y + half.y);
+        patrolCorners[2] = new Vector2(areaCenter.x + half.x, areaCenter.y - half.y);
+        patrolCorners[3] = new Vector2(areaCenter.x - half.x, areaCenter.y - half.y);
 
         float minDistance = float.MaxValue;
         int closestIndex = 0;
-        
+
         for (int i = 0; i < patrolCorners.Length; i++)
         {
             float dist = Vector2.Distance((Vector2)transform.position, patrolCorners[i]);
@@ -134,7 +134,7 @@ public class EnemyMovement : MonoBehaviour
             moveDir = Vector2.zero;
             FaceTargetDirectly();
             enemyShoot.Shoot();
-            wasAligned = true; 
+            wasAligned = true;
         }
         else
         {
@@ -185,8 +185,8 @@ public class EnemyMovement : MonoBehaviour
     private void FaceTargetDirectly()
     {
         Vector2 rawDir = ((Vector2)target.position - (Vector2)transform.position);
-        Vector2 faceDir = Mathf.Abs(rawDir.x) > Mathf.Abs(rawDir.y) 
-            ? new Vector2(Mathf.Sign(rawDir.x), 0f) 
+        Vector2 faceDir = Mathf.Abs(rawDir.x) > Mathf.Abs(rawDir.y)
+            ? new Vector2(Mathf.Sign(rawDir.x), 0f)
             : new Vector2(0f, Mathf.Sign(rawDir.y));
         UpdateFacing(faceDir);
     }
@@ -194,7 +194,7 @@ public class EnemyMovement : MonoBehaviour
     private void CalculateDirectionToTarget()
     {
         Vector2 rawDir = ((Vector2)target.position - (Vector2)transform.position);
-        
+
         bool alignedX = Mathf.Abs(rawDir.x) <= alignmentThreshold;
         bool alignedY = Mathf.Abs(rawDir.y) <= alignmentThreshold;
 
@@ -214,11 +214,10 @@ public class EnemyMovement : MonoBehaviour
     private void CheckForObstacles()
     {
         if (moveDir == Vector2.zero) return;
- 
-        // Ini memastikan jarak deteksi selalu diukur dari luar kotak badan (hitbox) musuh,
-        // sehingga dinding pasti terdeteksi walau obstacleCheckDistance nilainya kecil.
-        RaycastHit2D hit = Physics2D.BoxCast(transform.position, hitboxSize, 0f, moveDir, obstacleCheckDistance, obstacleMask);
-        
+
+        // CheckForObstacles
+        RaycastHit2D hit = CastBox(moveDir, obstacleCheckDistance);
+
         if (hit.collider != null)
         {
             StartCoroutine(HandleObstacleBehaviour());
@@ -228,27 +227,27 @@ public class EnemyMovement : MonoBehaviour
     private IEnumerator HandleObstacleBehaviour()
     {
         isEvadingObstacle = true;
-        
+
         // Simpan arah bergerak terakhir sebelum di-nol-kan.
         // Tujuannya agar saat menembak, musuh benar-benar menghadap ke blok yang menghalanginya.
         Vector2 previousMoveDir = moveDir;
-        moveDir = Vector2.zero; 
+        moveDir = Vector2.zero;
 
-        int randomAction = Random.Range(0, 2); 
+        int randomAction = Random.Range(0, 2);
 
         if (randomAction == 0)
         {
             // Memaksa musuh menghadap dinding secara presisi lalu menembak
             UpdateFacing(previousMoveDir);
             enemyShoot.Shoot();
-            yield return new WaitForSeconds(0.5f); 
+            yield return new WaitForSeconds(0.5f);
         }
         else
         {
             Vector2 rawDir = ((Vector2)target.position - (Vector2)transform.position);
             Vector2 evadeDir = Vector2.zero;
-            
-            if (Mathf.Abs(rawDir.x) > Mathf.Abs(rawDir.y)) 
+
+            if (Mathf.Abs(rawDir.x) > Mathf.Abs(rawDir.y))
             {
                 evadeDir = new Vector2(0f, Random.value > 0.5f ? 1f : -1f);
                 isMovingHorizontal = false;
@@ -256,12 +255,12 @@ public class EnemyMovement : MonoBehaviour
             else
             {
                 evadeDir = new Vector2(Random.value > 0.5f ? 1f : -1f, 0f);
-                isMovingHorizontal = true; 
+                isMovingHorizontal = true;
             }
 
-            // PERBAIKAN 3: Cek jalur Evasion. Jika arah menghindar yang terpilih
-            // secara acak ternyata juga terhalang dinding, putar balik arahnya!
-            RaycastHit2D evadeHit = Physics2D.BoxCast(transform.position, hitboxSize, 0f, evadeDir, obstacleCheckDistance, obstacleMask);
+            // HandleObstacleBehaviour
+            RaycastHit2D evadeHit = CastBox(evadeDir, obstacleCheckDistance);
+
             if (evadeHit.collider != null)
             {
                 evadeDir = -evadeDir; // Balik arah (misal awalnya ke kiri jadi ke kanan)
@@ -269,7 +268,7 @@ public class EnemyMovement : MonoBehaviour
 
             moveDir = evadeDir;
             UpdateFacing(moveDir);
-            yield return new WaitForSeconds(evadeDuration); 
+            yield return new WaitForSeconds(evadeDuration);
         }
 
         isEvadingObstacle = false;
@@ -283,8 +282,9 @@ public class EnemyMovement : MonoBehaviour
         // Cek BoxCast agar tidak menembus dinding secara fisik
         if (moveDistance > 0f)
         {
-            RaycastHit2D hit = Physics2D.BoxCast(transform.position, hitboxSize, 0f, moveDir, moveDistance + skinWidth, obstacleMask);
-            
+            // ApplyMovement
+            RaycastHit2D hit = CastBox(moveDir, moveDistance + skinWidth);
+
             if (hit.collider != null)
             {
                 moveDistance = Mathf.Max(0f, hit.distance - skinWidth);
@@ -306,6 +306,18 @@ public class EnemyMovement : MonoBehaviour
         {
             transform.rotation = Quaternion.Euler(0, 0, targetAngle);
         }
+    }
+
+    // BoxCast dengan posisi, ukuran, dan rotasi yang sama dengan BoxCollider2D saat ini
+    private RaycastHit2D CastBox(Vector2 dir, float distance)
+    {
+        Vector3 scale = transform.lossyScale;
+        Vector2 size = new Vector2(
+            boxCollider.size.x * Mathf.Abs(scale.x),
+            boxCollider.size.y * Mathf.Abs(scale.y));
+        Vector2 center = transform.TransformPoint(boxCollider.offset);
+
+        return Physics2D.BoxCast(center, size, transform.eulerAngles.z, dir, distance, obstacleMask);
     }
 
     private void UpdateFacing(Vector2 input)
@@ -331,18 +343,14 @@ public class EnemyMovement : MonoBehaviour
             Gizmos.DrawWireCube(areaCenter, areaSize);
         }
 
-        // Gambar BoxCast ukuran badan karakter
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireCube(transform.position, hitboxSize);
-
         if (enemyType == EnemyType.Boss)
         {
             Gizmos.color = Color.magenta;
             Vector2 half = areaSize * 0.5f - padding;
-            Vector2 tl = new Vector2(areaCenter.x - half.x, areaCenter.y + half.y); 
-            Vector2 tr = new Vector2(areaCenter.x + half.x, areaCenter.y + half.y); 
-            Vector2 br = new Vector2(areaCenter.x + half.x, areaCenter.y - half.y); 
-            Vector2 bl = new Vector2(areaCenter.x - half.x, areaCenter.y - half.y); 
+            Vector2 tl = new Vector2(areaCenter.x - half.x, areaCenter.y + half.y);
+            Vector2 tr = new Vector2(areaCenter.x + half.x, areaCenter.y + half.y);
+            Vector2 br = new Vector2(areaCenter.x + half.x, areaCenter.y - half.y);
+            Vector2 bl = new Vector2(areaCenter.x - half.x, areaCenter.y - half.y);
             Gizmos.DrawLine(tl, tr); Gizmos.DrawLine(tr, br); Gizmos.DrawLine(br, bl); Gizmos.DrawLine(bl, tl);
         }
         else
@@ -365,7 +373,7 @@ public class EnemyMovement : MonoBehaviour
 
 public enum TargetFocus
 {
-    Player, 
+    Player,
     VIP
 }
 

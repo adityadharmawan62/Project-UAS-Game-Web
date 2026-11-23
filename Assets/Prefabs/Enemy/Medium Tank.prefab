@@ -163,7 +163,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.31580925}
+  m_Offset: {x: 0, y: -0.2771566}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -173,7 +173,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.93, y: 3.728382}
+  m_Size: {x: 2.3778598, y: 3.4081173}
   m_EdgeRadius: 0
 --- !u!114 &-1287962816385834170
 MonoBehaviour:
@@ -209,8 +209,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   obstacleCheckDistance: 1
-  evadeDuration: 1
-  hitboxSize: {x: 1, y: 1}
+  evadeDuration: 0.5
   skinWidth: 0.01
   rotateToDirection: 1
   spriteFacingAngle: 90
