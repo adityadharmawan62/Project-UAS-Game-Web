@@ -36,8 +36,9 @@ public class EnemyHealth : MonoBehaviour
 
     private void Die()
     {
+        AudioManager.instance.StopSFX(SfxType.bossMove);
+        AudioManager.instance.PlaySFX(SfxType.tankExplode);
         Destroy(gameObject);
-        Debug.Log("Enemy mati! Tambahkan logika Game Over di sini.");
 
         GameSystem.Instance.UpdateScore(enemyData.data.getScored);
 

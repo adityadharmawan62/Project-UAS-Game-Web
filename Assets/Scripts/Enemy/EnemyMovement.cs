@@ -79,6 +79,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void InitializeBossPatrolArea()
     {
+        AudioManager.instance.PlaySFX(SfxType.bossMove, true);
         Vector2 half = areaSize * 0.5f - padding;
         patrolCorners = new Vector2[4];
 

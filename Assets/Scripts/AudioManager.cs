@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
@@ -22,16 +23,50 @@ public class AudioManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        //CheckCurrentScene();
     }
 
     private void Start()
     {
+
+
         // Mengambil nilai volume awal dari AudioSource pertama jika ada
         if (bgmAudios.Length > 0 && bgmAudios[0] != null)
             currentBgmVolume = bgmAudios[0].volume;
 
         if (sfxAudios.Length > 0 && sfxAudios[0] != null)
             currentSfxVolume = sfxAudios[0].volume;
+    }
+
+    private void Update()
+    {
+
+    }
+
+    private void CheckCurrentScene()
+    {
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+
+        if (currentSceneIndex == 0)
+        {
+            StopBGM(BgmType.levelMain);
+            StopBGM(BgmType.levelBoss);
+
+            PlayBGM(BgmType.mainMenu, true);
+        }
+        else if (currentSceneIndex == 4)
+        {
+            StopBGM(BgmType.levelMain);
+
+            PlayBGM(BgmType.levelBoss, true);
+        }
+        else
+        {
+            StopBGM(BgmType.mainMenu);
+
+            PlayBGM(BgmType.levelMain, true);
+        }
     }
 
     // Fungsi mengubah volume BGM
@@ -108,13 +143,20 @@ public class AudioManager : MonoBehaviour
     }
 }
 
-public enum SfxType
-{
-    button1Click = 0,
-}
-
 public enum BgmType
 {
     mainMenu = 0,
-
+    levelMain = 1,
+    levelBoss = 2
 }
+
+public enum SfxType
+{
+    blockExplode = 0,
+    bossShoot = 1,
+    bossMove = 2,
+    tankExplode = 3,
+    tankShooting = 4
+}
+
+

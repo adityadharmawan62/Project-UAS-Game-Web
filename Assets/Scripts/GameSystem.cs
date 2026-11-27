@@ -28,6 +28,8 @@ public class GameSystem : MonoBehaviour
 
     private void Start()
     {
+        CheckCurrentScene();
+
         Time.timeScale = 1f;
 
         totalScore = 0;
@@ -51,9 +53,34 @@ public class GameSystem : MonoBehaviour
         CheckWinGame();
     }
 
+    private void CheckCurrentScene()
+    {
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+
+        switch (currentSceneIndex)
+        {
+            case 0:
+                AudioManager.instance.StopBGM(BgmType.levelMain);
+                AudioManager.instance.StopBGM(BgmType.levelBoss);
+
+                AudioManager.instance.PlayBGM(BgmType.mainMenu);
+                break;
+            case 4:
+                AudioManager.instance.StopBGM(BgmType.levelMain);
+
+                AudioManager.instance.PlayBGM(BgmType.levelBoss);
+                break;
+            default:
+                AudioManager.instance.StopBGM(BgmType.mainMenu);
+
+                AudioManager.instance.PlayBGM(BgmType.levelMain);
+                break;
+        }
+    }
+
     private void SetupAudioSliders()
     {
-        if (AudioManager.instance == null) 
+        if (AudioManager.instance == null)
             return;
 
         if (bgmSlider != null)

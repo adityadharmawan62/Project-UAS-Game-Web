@@ -33,8 +33,17 @@ public class EnemyShoot : MonoBehaviour
     {
         if (shootTimer <= 0f)
         {
+            CheckEnemyType();
             Instantiate(projectile, firePoint.position, firePoint.rotation);
             shootTimer = enemyData.data.shootCooldown; // Reset timer
         }
+    }
+
+    private void CheckEnemyType()
+    {
+        if (enemyData.data.enemyName != "Boss")
+            AudioManager.instance.PlaySFX(SfxType.tankShooting);
+        else
+            AudioManager.instance.PlaySFX(SfxType.bossShoot);
     }
 }

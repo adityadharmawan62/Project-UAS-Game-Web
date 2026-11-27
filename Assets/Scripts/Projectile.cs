@@ -36,7 +36,7 @@ public class Projectile : MonoBehaviour
 
             if (block.blockType == BlockType.Brick)
             {
-                Destroy(other.gameObject);
+                DestroyBlock(other);
 
                 SpawnPowerUp spawnPowerUp = other.GetComponent<SpawnPowerUp>();
 
@@ -51,28 +51,28 @@ public class Projectile : MonoBehaviour
                         block.mediumTankShotsCountForBronzeBlock--;
 
                         if (block.mediumTankShotsCountForBronzeBlock <= 0)
-                            Destroy(other.gameObject);
+                            DestroyBlock(other);
                         break;
 
                     case ProjectileType.LightTank:
                         block.lightTankShotsCountForBronzeBlock--;
 
                         if (block.lightTankShotsCountForBronzeBlock <= 0)
-                            Destroy(other.gameObject);
+                            DestroyBlock(other);
                         break;
 
                     case ProjectileType.DestroyerTank:
                         block.destroyerTankShotsCountForBronzeBlock--;
 
                         if (block.destroyerTankShotsCountForBronzeBlock <= 0)
-                            Destroy(other.gameObject);
+                            DestroyBlock(other);
                         break;
 
                     case ProjectileType.Boss:
                         block.bossShotsCountForBronzeBlock--;
 
                         if (block.bossShotsCountForBronzeBlock <= 0)
-                            Destroy(other.gameObject);
+                            DestroyBlock(other);
                         break;
                 }
             }
@@ -115,6 +115,12 @@ public class Projectile : MonoBehaviour
                 GameSystem.Instance.EndGame(false);
             }
         }
+    }
+
+    private void DestroyBlock(Collider2D col)
+    {
+        AudioManager.instance.PlaySFX(SfxType.blockExplode);
+        Destroy(col.gameObject);
     }
 }
 

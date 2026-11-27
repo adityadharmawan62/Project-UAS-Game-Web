@@ -47,6 +47,7 @@ public class PlayerShoot : MonoBehaviour
     {
         if (shootTimer <= 0f)
         {
+            AudioManager.instance.PlaySFX(SfxType.tankShooting);
             Instantiate(projectile, firePoint.position, firePoint.rotation);
             shootTimer = shootCooldown; // Sekarang mengambil nilai yang sudah disesuaikan
         }
