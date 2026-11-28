@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 public class EnemyHealth : MonoBehaviour
 {
+    [SerializeField] private GameObject explosion;
+
     private int healthCount;
     private EnemyData enemyData;
     private SpawnPowerUp spawnPowerUp;
@@ -38,6 +40,8 @@ public class EnemyHealth : MonoBehaviour
     {
         AudioManager.instance.StopSFX(SfxType.bossMove);
         AudioManager.instance.PlaySFX(SfxType.tankExplode);
+
+        Instantiate(explosion, transform.position, Quaternion.identity);
         Destroy(gameObject);
 
         GameSystem.Instance.UpdateScore(enemyData.data.getScored);

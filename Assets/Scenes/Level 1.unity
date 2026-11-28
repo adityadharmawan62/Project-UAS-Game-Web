@@ -2007,13 +2007,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1006124736658325241, guid: 077612901c839c8459fcf4d4882301db, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 0
+    - target: {fileID: 4452078822209591979, guid: 077612901c839c8459fcf4d4882301db, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 277592790c9fe4f42939fff083356216, type: 3}
+    - target: {fileID: 4452078822209591979, guid: 077612901c839c8459fcf4d4882301db, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4452078822209591979, guid: 077612901c839c8459fcf4d4882301db, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4452078822209591979, guid: 077612901c839c8459fcf4d4882301db, type: 3}
+      propertyPath: m_Color.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8762197948924142615, guid: 077612901c839c8459fcf4d4882301db, type: 3}
       propertyPath: m_Name
       value: VIP
+      objectReference: {fileID: 0}
+    - target: {fileID: 8923660040434215795, guid: 077612901c839c8459fcf4d4882301db, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.x
+      value: 0.50643903
+      objectReference: {fileID: 0}
+    - target: {fileID: 8923660040434215795, guid: 077612901c839c8459fcf4d4882301db, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.y
+      value: 0.5071839
+      objectReference: {fileID: 0}
+    - target: {fileID: 8923660040434215795, guid: 077612901c839c8459fcf4d4882301db, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 3.89
+      objectReference: {fileID: 0}
+    - target: {fileID: 8923660040434215795, guid: 077612901c839c8459fcf4d4882301db, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 5.23
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4547,7 +4575,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 0
-  m_Spacing: 25
+  m_Spacing: 0
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0

@@ -7,6 +7,7 @@ public class Projectile : MonoBehaviour
     [SerializeField] private int damage;
 
     [SerializeField] private ProjectileType type;
+    [SerializeField] private GameObject explosion;
 
     private Rigidbody2D rb;
 
@@ -120,6 +121,8 @@ public class Projectile : MonoBehaviour
     private void DestroyBlock(Collider2D col)
     {
         AudioManager.instance.PlaySFX(SfxType.blockExplode);
+
+        Instantiate(explosion, col.transform.position, Quaternion.identity);
         Destroy(col.gameObject);
     }
 }
