@@ -141,7 +141,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.3211232, y: 2.218173}
+  m_Size: {x: 1.069553, y: 1.3093215}
   m_EdgeRadius: 0
 --- !u!114 &3800747072433551058
 MonoBehaviour:
@@ -189,7 +189,7 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 64
-  skinWidth: 0.01
+  skinWidth: 0.1
   rotateToDirection: 1
   spriteFacingAngle: 90
   useBounds: 1
