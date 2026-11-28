@@ -1323,6 +1323,7 @@ MonoBehaviour:
   sfxSlider: {fileID: 1212176761}
   scoreHUDText: {fileID: 0}
   scoreTexts: []
+  highscoreText: {fileID: 461343017}
   winPanel: {fileID: 0}
   losePanel: {fileID: 0}
   enemies: {fileID: 0}

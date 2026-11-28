@@ -3810,8 +3810,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Score : '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a7d844ec656ab664f8fff7500dc97000, type: 2}
+  m_sharedMaterial: {fileID: 6613474091764752846, guid: a7d844ec656ab664f8fff7500dc97000, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3835,8 +3835,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 52.71
-  m_fontSizeBase: 52.71
+  m_fontSize: 65
+  m_fontSizeBase: 65
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5109,6 +5109,7 @@ MonoBehaviour:
   scoreTexts:
   - {fileID: 79520335}
   - {fileID: 820215337}
+  highscoreText: {fileID: 0}
   winPanel: {fileID: 79520334}
   losePanel: {fileID: 820215336}
   enemies: {fileID: 770928784}

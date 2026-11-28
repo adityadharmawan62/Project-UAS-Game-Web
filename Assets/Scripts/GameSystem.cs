@@ -14,12 +14,16 @@ public class GameSystem : MonoBehaviour
     [Header("Gameplay UI")]
     [SerializeField] private TMP_Text scoreHUDText; // Score yang ada di bagian atas pas game dimulai
     [SerializeField] private TMP_Text[] scoreTexts; // Score yang ada di panel win lose
+    [SerializeField] private TMP_Text highscoreText; // Highscore yang bisa dipasang di HUD maupun panel win/lose
     [SerializeField] private GameObject winPanel, losePanel;
 
     [Header("Enemy")]
     [SerializeField] private Transform enemies;
 
     private int totalScore;
+    private int highScore;
+    private bool isGameOver;
+    private const string HIGHSCORE_KEY = "HighScore";
 
     private void Awake()
     {
@@ -31,26 +35,23 @@ public class GameSystem : MonoBehaviour
         CheckCurrentScene();
 
         Time.timeScale = 1f;
-
+        isGameOver = false;
         totalScore = 0;
 
-        if (scoreTexts != null && scoreHUDText != null)
-        {
-            foreach (var scoreText in scoreTexts)
-            {
-                scoreText.text = "score level " + totalScore;
-            }
+        // Ambil highscore yang tersimpan (default 0 jika belum ada)
+        highScore = PlayerPrefs.GetInt(HIGHSCORE_KEY, 0);
 
-            scoreHUDText.text = "score : " + totalScore;
-        }
-
+        UpdateScoreUI();
+        UpdateHighscoreUI();
         SetupAudioSliders();
-
     }
 
     private void Update()
     {
-        CheckWinGame();
+        if (!isGameOver)
+        {
+            CheckWinGame();
+        }
     }
 
     private void CheckCurrentScene()
@@ -98,10 +99,7 @@ public class GameSystem : MonoBehaviour
 
     public void CheckPauseGame(bool isPaused)
     {
-        if (isPaused)
-            Time.timeScale = 0f;
-        else
-            Time.timeScale = 1f;
+        Time.timeScale = isPaused ? 0f : 1f;
     }
 
     public void StartGame()
@@ -122,12 +120,9 @@ public class GameSystem : MonoBehaviour
 
     private void CheckWinGame()
     {
-        if (enemies != null)
+        if (enemies != null && enemies.childCount == 0)
         {
-            if (enemies.childCount == 0)
-            {
-                EndGame(true);
-            }
+            EndGame(true);
         }
     }
 
@@ -146,20 +141,44 @@ public class GameSystem : MonoBehaviour
     public void UpdateScore(int addScore)
     {
         totalScore += addScore;
+        UpdateScoreUI();
 
-        if (scoreTexts != null && scoreHUDText != null)
+        // Cek apakah totalScore baru melebihi highScore sebelumnya
+        if (totalScore > highScore)
+        {
+            highScore = totalScore;
+            PlayerPrefs.SetInt(HIGHSCORE_KEY, highScore);
+            PlayerPrefs.Save();
+            UpdateHighscoreUI();
+        }
+    }
+
+    private void UpdateScoreUI()
+    {
+        if (scoreTexts != null)
         {
             foreach (var scoreText in scoreTexts)
             {
-                scoreText.text = "score level " + totalScore;
+                if (scoreText != null)
+                    scoreText.text = "score level " + totalScore;
             }
+        }
 
+        if (scoreHUDText != null)
+        {
             scoreHUDText.text = "score : " + totalScore;
         }
     }
 
+    private void UpdateHighscoreUI()
+    {
+        if (highscoreText != null)
+            highscoreText.text = "high score " + highScore;
+    }
+
     public void EndGame(bool isWin)
     {
+        isGameOver = true;
         Time.timeScale = 0f;
 
         if (isWin)
