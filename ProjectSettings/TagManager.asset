@@ -8,6 +8,7 @@ TagManager:
   - Projectile
   - Enemy
   - Shield
+  - Bound
   layers:
   - Default
   - TransparentFX

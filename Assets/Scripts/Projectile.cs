@@ -78,43 +78,51 @@ public class Projectile : MonoBehaviour
                 }
             }
         }
-        else if (other.tag == "Player")
+
+        switch (other.tag)
         {
-            if (type != ProjectileType.Player)
-            {
+            case "Player":
+                if (type != ProjectileType.Player)
+                {
+                    Destroy(gameObject);
+
+                    PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+
+                    playerHealth.TakeDamage(damage);
+                }
+                break;
+
+            case "Enemy":
+                if (type == ProjectileType.Player)
+                {
+                    Destroy(gameObject);
+
+                    EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
+
+                    enemyHealth.TakeDamage(damage);
+                }
+                break;
+
+            case "Shield":
+                if (type != ProjectileType.Player)
+                    Destroy(gameObject);
+                break;
+
+            case "VIP":
                 Destroy(gameObject);
 
-                PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+                if (type != ProjectileType.Player)
+                {
+                    Destroy(other.gameObject);
 
-                playerHealth.TakeDamage(damage);
-            }
-        }
-        else if (other.tag == "Enemy")
-        {
-            if (type == ProjectileType.Player)
-            {
+                    GameSystem.Instance.EndGame(false);
+                }
+                break;
+
+            case "Bound":
                 Destroy(gameObject);
+                break;
 
-                EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
-
-                enemyHealth.TakeDamage(damage);
-            }
-        }
-        else if (other.tag == "Shield")
-        {
-            if (type != ProjectileType.Player)
-                Destroy(gameObject);
-        }
-        else if (other.tag == "VIP")
-        {
-            Destroy(gameObject);
-
-            if (type != ProjectileType.Player)
-            {
-                Destroy(other.gameObject);
-
-                GameSystem.Instance.EndGame(false);
-            }
         }
     }
 

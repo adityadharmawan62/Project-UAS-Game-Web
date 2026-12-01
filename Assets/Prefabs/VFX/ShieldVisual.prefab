@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &8762197948924142615
+--- !u!1 &5940363526251420410
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,40 +8,40 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1006124736658325241}
-  - component: {fileID: 4452078822209591979}
-  - component: {fileID: 8923660040434215795}
-  - component: {fileID: 2784501760928805178}
+  - component: {fileID: 5556391986423835805}
+  - component: {fileID: 5077481029080720614}
+  - component: {fileID: 810579374136327707}
+  - component: {fileID: 8379389243848839539}
   m_Layer: 0
-  m_Name: VIP
-  m_TagString: VIP
+  m_Name: ShieldVisual
+  m_TagString: Shield
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1006124736658325241
+--- !u!4 &5556391986423835805
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8762197948924142615}
+  m_GameObject: {fileID: 5940363526251420410}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.4320464, w: 0.9018514}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.354, y: 0.354, z: 0.354}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -51.195}
---- !u!212 &4452078822209591979
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &5077481029080720614
 SpriteRenderer:
   serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8762197948924142615}
+  m_GameObject: {fileID: 5940363526251420410}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -83,8 +83,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0.9243814, b: 0, a: 1}
+  m_Sprite: {fileID: 21300000, guid: f20d3f77d3f21544cad42cacdd2bbe71, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -93,13 +93,13 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &8923660040434215795
+--- !u!61 &810579374136327707
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8762197948924142615}
+  m_GameObject: {fileID: 5940363526251420410}
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
@@ -130,28 +130,28 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.50900364, y: 0.48443487}
+    oldSize: {x: 3.79, y: 4.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.7, y: 1.7}
+  m_Size: {x: 2.7108774, y: 2.604294}
   m_EdgeRadius: 0
---- !u!95 &2784501760928805178
+--- !u!95 &8379389243848839539
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8762197948924142615}
+  m_GameObject: {fileID: 5940363526251420410}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 1130c89de022b88479ac106e007e3584, type: 2}
+  m_Controller: {fileID: 9100000, guid: 40f234243439fb74b9e3a43ba25e743b, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
